@@ -2,7 +2,7 @@
   "title": "SDE Interview Workbench",
   "tagline": "30 days to Senior SDE interview readiness",
   "totalDays": 30,
-  "repoUrl": "",
+  "repoUrl": "https://github.com/nitbaby/sde-interview-workbench",
   "repoBranch": "main",
   "weeks": [
     { "week": 1, "title": "Java & DSA foundations", "goal": "Be fluent in core Java, collections, streams, concurrency and the JVM, while building daily DSA pattern recognition." },
