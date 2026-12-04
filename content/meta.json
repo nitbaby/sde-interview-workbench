@@ -1,0 +1,13 @@
+{
+  "title": "SDE Interview Workbench",
+  "tagline": "30 days to Senior SDE interview readiness",
+  "totalDays": 30,
+  "repoUrl": "",
+  "repoBranch": "main",
+  "weeks": [
+    { "week": 1, "title": "Java & DSA foundations", "goal": "Be fluent in core Java, collections, streams, concurrency and the JVM, while building daily DSA pattern recognition." },
+    { "week": 2, "title": "Spring Boot & backend craft", "goal": "Build and secure a production-style REST service, with persistence, testing, observability and messaging." },
+    { "week": 3, "title": "System design & containers", "goal": "Run a repeatable system-design framework, study the classic case studies, and containerize your service." },
+    { "week": 4, "title": "Cloud, full stack, Agentic AI & mocks", "goal": "Ship to Kubernetes/AWS, add a React UI and an AI agent, then stress-test everything with mock interviews." }
+  ]
+}

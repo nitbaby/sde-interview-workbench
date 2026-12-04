@@ -1,0 +1,23 @@
+[
+  { "id": "aws-01", "q": "Security groups vs network ACLs: which statement is correct?",
+    "options": ["Both are stateless", "Security groups are stateful and instance-level; NACLs are stateless and subnet-level", "NACLs are stateful, SGs stateless", "They are the same thing"],
+    "answer": 1, "explanation": "SGs automatically allow return traffic; NACLs need explicit rules in both directions and support deny rules." },
+  { "id": "aws-02", "q": "How should an application running in EKS access S3?",
+    "options": ["Hardcode access keys in environment variables", "Use an IAM role for service accounts (IRSA) or EKS Pod Identity for temporary credentials", "Make the bucket public", "Share one admin user"],
+    "answer": 1, "explanation": "Use roles with least privilege and short-lived credentials; never long-lived keys in code or env." },
+  { "id": "aws-03", "q": "An SQS message is received but not deleted, and the visibility timeout expires. What happens?",
+    "options": ["The message is lost", "The message becomes visible again and can be redelivered (and goes to the DLQ after maxReceiveCount)", "SQS deletes it automatically", "The queue stops"],
+    "answer": 1, "explanation": "SQS is at-least-once: undeleted messages reappear, so consumers must be idempotent." },
+  { "id": "aws-04", "q": "What is the difference between RDS Multi-AZ and a read replica?",
+    "options": ["They are identical", "Multi-AZ provides high availability with failover; read replicas scale read traffic", "Multi-AZ increases read throughput; replicas provide failover only", "Read replicas are free"],
+    "answer": 1, "explanation": "Multi-AZ keeps a synchronous standby for failover (not readable in classic deployments). Replicas are asynchronous copies for reads." },
+  { "id": "aws-05", "q": "Private-subnet instances need outbound internet access (e.g. for updates). What do you add?",
+    "options": ["An internet gateway route directly from the private subnet", "A NAT gateway in a public subnet (or VPC endpoints for AWS services)", "Elastic IPs on each instance", "A larger instance"],
+    "answer": 1, "explanation": "NAT allows outbound-only traffic. VPC endpoints keep AWS service traffic off the internet and can reduce NAT cost." },
+  { "id": "aws-06", "q": "Which service is best to fan out one event to many independent subscribers (e.g. email, analytics, fulfilment queues)?",
+    "options": ["SNS (often with SQS subscriptions)", "EBS", "Route 53", "CloudTrail"],
+    "answer": 0, "explanation": "SNS publish/subscribe with SQS queues per consumer gives durable fan-out with independent retries." },
+  { "id": "aws-07", "q": "Lambda talks to an RDS database and exhausts connections under load. A common fix is:",
+    "options": ["Increase Lambda memory only", "Use RDS Proxy to pool connections", "Switch to FIFO queues", "Disable the VPC"],
+    "answer": 1, "explanation": "Many concurrent Lambda executions each open connections; a proxy multiplexes them." }
+]

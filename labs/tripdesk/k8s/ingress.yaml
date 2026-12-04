@@ -1,0 +1,18 @@
+# Requires an ingress controller (kind: https://kind.sigs.k8s.io/docs/user/ingress/ ; ingress-nginx).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tripdesk
+  labels: { app: tripdesk }
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: tripdesk.localtest.me      # *.localtest.me resolves to 127.0.0.1
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tripdesk
+                port: { name: http }

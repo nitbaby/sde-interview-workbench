@@ -1,0 +1,17 @@
+# Monthly link check. External docs move; this surfaces dead links before learners hit them.
+# 403/429 from sites that block bots (e.g. LeetCode) are reported as "unsure", not failures.
+name: links
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs

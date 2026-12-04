@@ -1,0 +1,13 @@
+node_modules
+dist
+.idea
+.DS_Store
+*.local
+# build output / caches from labs
+target/
+__pycache__/
+.pytest_cache/
+*.class
+.venv/
+venv/
+labs/**/dist/

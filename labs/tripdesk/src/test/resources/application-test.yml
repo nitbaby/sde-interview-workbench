@@ -1,0 +1,4 @@
+# Shared by all tests: no background jobs, no rate limiting unless a test opts in.
+tripdesk:
+  rate-limit.enabled: false
+  outbox.relay-enabled: false

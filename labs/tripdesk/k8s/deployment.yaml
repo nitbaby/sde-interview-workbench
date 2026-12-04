@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tripdesk
+  labels: { app: tripdesk }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: tripdesk }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }   # never drop below desired capacity during a rollout
+  template:
+    metadata:
+      labels: { app: tripdesk }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: tripdesk:0.1            # kustomization.yaml rewrites tag; `kind load docker-image tripdesk:0.1`
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: tripdesk-config }
+            - secretRef: { name: tripdesk-secret }
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }   # requests drive scheduling AND the HPA's CPU %
+            limits: { memory: 512Mi }                # memory limit => OOMKilled if exceeded; no CPU limit => no throttling
+          startupProbe:                              # protects slow JVM start from the liveness probe
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:                             # restart if stuck; deliberately independent of DB/Redis
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+          readinessProbe:                            # gate traffic (removed from Service endpoints while failing)
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec: { command: ["sleep", "5"] }      # let endpoint removal propagate before SIGTERM; server.shutdown=graceful then drains
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }

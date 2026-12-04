@@ -1,0 +1,28 @@
+{"question": "What are three fixes for the N+1 problem?", "expected": [{"file": "day-10.md", "heading": "Lab"}, {"file": "day-14.md", "heading": "Rapid-fire"}]}
+{"question": "What happens if you override equals but not hashCode?", "expected": [{"file": "day-01.md", "heading": "Why this matters"}]}
+{"question": "When does a HashMap bucket turn into a red-black tree?", "expected": [{"file": "day-01.md", "heading": "HashMap internals"}]}
+{"question": "Which garbage collector should I choose for very low pause times?", "expected": [{"file": "day-06.md", "heading": "Garbage collection"}]}
+{"question": "Which error means class metadata ran out of native memory?", "expected": [{"file": "day-06.md", "heading": "JVM map"}]}
+{"question": "Why should retries use exponential backoff with jitter?", "expected": [{"file": "day-13.md", "heading": "Resilience"}]}
+{"question": "Is ordering guaranteed across Kafka partitions, and what is the outbox pattern?", "expected": [{"file": "day-13.md", "heading": "Kafka essentials"}]}
+{"question": "How should I split up a 45-minute system design interview?", "expected": [{"file": "day-15.md", "heading": "45-minute structure"}]}
+{"question": "Roughly how long does an SSD random read take?", "expected": [{"file": "day-15.md", "heading": "Numbers every engineer"}]}
+{"question": "Which datastore should I pick for full-text search?", "expected": [{"file": "day-16.md", "heading": "Choosing a datastore"}]}
+{"question": "Explain CAP and PACELC", "expected": [{"file": "day-16.md", "heading": "CAP and PACELC"}]}
+{"question": "How do I prevent a cache stampede when a hot key expires?", "expected": [{"file": "day-17.md", "heading": "Cache patterns"}]}
+{"question": "What is the difference between a Deployment and a StatefulSet?", "expected": [{"file": "day-22.md", "heading": "Mental model"}]}
+{"question": "Where should a single page app keep its tokens, and why PKCE?", "expected": [{"file": "day-26.md", "heading": "Auth in a SPA"}]}
+{"question": "What triggers a CORS preflight request?", "expected": [{"file": "day-26.md", "heading": "CORS demystified"}]}
+{"question": "How do I mitigate XSS and CSRF?", "expected": [{"file": "day-26.md", "heading": "Threats to name"}]}
+{"question": "When should I use RAG instead of fine-tuning?", "expected": [{"file": "day-27.md", "heading": "When RAG vs fine-tuning"}]}
+{"question": "What is the difference between a workflow and an agent?", "expected": [{"file": "day-28.md", "heading": "Workflow or agent"}]}
+{"question": "How do I defend an agent against prompt injection?", "expected": [{"file": "day-28.md", "heading": "Production concerns"}, {"file": "day-27.md", "heading": "Foundations"}, {"file": "day-27.md", "heading": "Tool calling"}]}
+{"question": "What are the Core Web Vitals LCP INP and CLS?", "expected": [{"file": "day-26.md", "heading": "Performance checklist"}]}
+{"question": "What are virtual threads in Java 21?", "expected": [{"file": "day-05.md", "heading": "Virtual threads"}]}
+{"question": "In what order does the Spring bean lifecycle run?", "expected": [{"file": "day-08.md", "heading": "Bean lifecycle"}]}
+{"question": "Show me the sliding window template for longest substring", "expected": [{"file": "day-03.md", "heading": "Sliding window"}]}
+{"question": "What REST design rules do interviewers check?", "expected": [{"file": "day-09.md", "heading": "REST design rules"}]}
+{"question": "What is the capital of Australia?", "expected": []}
+{"question": "How do I bake sourdough bread?", "expected": []}
+{"question": "Who won the 2018 football world cup?", "expected": []}
+{"question": "Explain quantum chromodynamics confinement", "expected": []}

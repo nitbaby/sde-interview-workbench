@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tripdesk-config
+  labels: { app: tripdesk }
+data:
+  TRIPDESK_REGION: eu-west-1
+  # postgres+redis need the in-cluster deps (see optional/deps.yaml). For a standalone smoke test use "" (H2 + Caffeine).
+  SPRING_PROFILES_ACTIVE: postgres,redis
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tripdesk
+  SPRING_DATASOURCE_USERNAME: tripdesk
+  REDIS_HOST: redis

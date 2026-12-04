@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tripdesk
+  labels: { app: tripdesk }
+spec:
+  type: ClusterIP
+  selector: { app: tripdesk }
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

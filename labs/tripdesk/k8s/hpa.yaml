@@ -1,0 +1,15 @@
+# Needs metrics-server (on kind: add --kubelet-insecure-tls) and CPU *requests* on the container.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tripdesk
+  labels: { app: tripdesk }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: tripdesk }
+  minReplicas: 3
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 60 }

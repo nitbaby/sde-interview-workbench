@@ -1,0 +1,10 @@
+target
+.git
+.idea
+*.iml
+.DS_Store
+k8s
+ci-example
+README.md
+compose.yaml
+Dockerfile

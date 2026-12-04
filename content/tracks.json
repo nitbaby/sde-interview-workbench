@@ -1,0 +1,11 @@
+[
+  { "id": "java", "name": "Java", "color": "#e76f00", "icon": "☕" },
+  { "id": "spring", "name": "Spring Boot", "color": "#3fa34d", "icon": "🌱" },
+  { "id": "dsa", "name": "Data Structures & Algorithms", "color": "#7c4dff", "icon": "🧩" },
+  { "id": "system-design", "name": "System Design", "color": "#0e7fc0", "icon": "🏗️" },
+  { "id": "devops", "name": "Docker & Kubernetes", "color": "#2f6bd8", "icon": "🐳" },
+  { "id": "aws", "name": "AWS", "color": "#c47d00", "icon": "☁️" },
+  { "id": "react", "name": "React & Full Stack", "color": "#0b9fb8", "icon": "⚛️" },
+  { "id": "ai", "name": "Agentic AI", "color": "#d6409f", "icon": "🤖" },
+  { "id": "career", "name": "Behavioral & Mocks", "color": "#6b7280", "icon": "🎤" }
+]

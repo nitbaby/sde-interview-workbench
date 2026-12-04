@@ -1,0 +1,6 @@
+# OAuth2 resource server with JWT. Default decoder = HS256 with a DEMO secret (no IdP needed).
+# Mint a token: scripts/mint-token.sh   |   Real IdP: set tripdesk.security.jwt-mode=idp and
+# spring.security.oauth2.resourceserver.jwt.issuer-uri=https://your-idp/realms/tripdesk
+tripdesk:
+  security:
+    demo-hmac-secret: demo-only-hmac-secret-not-for-production-0123456789

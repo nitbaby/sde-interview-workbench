@@ -1,0 +1,6 @@
+# Real Postgres (compose.yaml starts one). Same Flyway migrations as H2.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tripdesk}
+    username: ${SPRING_DATASOURCE_USERNAME:tripdesk}
+    password: ${SPRING_DATASOURCE_PASSWORD:demo-only-password}

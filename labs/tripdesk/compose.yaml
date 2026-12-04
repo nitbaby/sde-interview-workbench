@@ -1,0 +1,61 @@
+# One command: docker compose up --build        (API on http://localhost:8080)
+# Optional Kafka:   docker compose --profile kafka up --build   (and set SPRING_PROFILES_ACTIVE=postgres,redis,kafka)
+# All passwords below are DEMO values for local use only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tripdesk
+      POSTGRES_USER: tripdesk
+      POSTGRES_PASSWORD: demo-only-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripdesk -d tripdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    profiles: ["kafka"]
+    image: apache/kafka:3.8.0        # KRaft single broker, listens on 9092 inside the compose network
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  api:
+    build: .
+    image: tripdesk:0.1
+    ports: ["8080:8080"]
+    environment:
+      # Profile wiring: postgres => real DB, redis => Redis cache + distributed rate limiter (+ kafka if you add it)
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-postgres,redis}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tripdesk
+      SPRING_DATASOURCE_USERNAME: tripdesk
+      SPRING_DATASOURCE_PASSWORD: demo-only-password
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  dbdata:

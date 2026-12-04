@@ -1,0 +1,23 @@
+[
+  { "id": "react-01", "q": "Why should you avoid using the array index as a React key for a reorderable list?",
+    "options": ["It is slower to type", "State and DOM may be attached to the wrong item after reorder/insert/delete", "React forbids numbers as keys", "It causes memory leaks"],
+    "answer": 1, "explanation": "Keys identify items across renders. Index keys change meaning when order changes. Use stable ids." },
+  { "id": "react-02", "q": "What is useEffect primarily for?",
+    "options": ["Computing derived values to display", "Synchronising with external systems (subscriptions, timers, network, DOM APIs)", "Handling button clicks", "Replacing useState"],
+    "answer": 1, "explanation": "Derived data should be computed during render; user events go in handlers. Effects are for syncing with things outside React." },
+  { "id": "react-03", "q": "In JavaScript, what is the logging order? `setTimeout(()=>log('A'),0); Promise.resolve().then(()=>log('B')); log('C');`",
+    "options": ["A, B, C", "C, B, A", "B, C, A", "C, A, B"],
+    "answer": 1, "explanation": "Synchronous code first (C), then microtasks such as promise callbacks (B), then macrotasks like timers (A)." },
+  { "id": "react-04", "q": "For a browser SPA calling your API, which OAuth2 flow is recommended?",
+    "options": ["Implicit flow", "Authorization Code with PKCE", "Resource Owner Password Credentials", "Client Credentials with the secret in JS"],
+    "answer": 1, "explanation": "PKCE protects the code exchange for public clients. Implicit and password grants are discouraged." },
+  { "id": "react-05", "q": "Your SPA at app.example.com calls api.example.com with an Authorization header. The browser sends an OPTIONS request first. Why?",
+    "options": ["A bug in fetch", "A CORS preflight, because a custom header makes it a non-simple cross-origin request", "HTTP/2 requires it", "The server asked for it"],
+    "answer": 1, "explanation": "The API must respond with appropriate Access-Control-Allow-* headers." },
+  { "id": "react-06", "q": "When is React.memo / useMemo actually worthwhile?",
+    "options": ["On every component by default", "When profiling shows an expensive re-render and props are referentially stable", "Never", "Only for class components"],
+    "answer": 1, "explanation": "Memoization has its own cost and complexity. Measure first." },
+  { "id": "react-07", "q": "Which caching setup is typical for a Vite-built SPA's static assets?",
+    "options": ["no-store everywhere", "Hashed filenames with long immutable max-age; index.html with no-cache", "Short TTL on hashed assets", "Cache index.html for a year"],
+    "answer": 1, "explanation": "Content-hashed files never change, so cache forever. index.html must be revalidated to pick up new hashes." }
+]

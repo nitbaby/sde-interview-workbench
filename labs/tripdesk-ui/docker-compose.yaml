@@ -1,0 +1,16 @@
+# UNVERIFIED: written without a Docker daemon.  docker compose up --build   ->   http://localhost:8080
+services:
+  mock-api:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./mock-server:/app:ro
+    command: ["node", "server.mjs"]   # CORS stays OFF: nginx makes the browser see ONE origin
+    environment:
+      PORT: "8099"
+  ui:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - mock-api

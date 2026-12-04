@@ -1,0 +1,2 @@
+# Redis-backed cache (RedisCacheManager) + distributed token-bucket rate limiter (tokenbucket.lua).
+management.health.redis.enabled: true

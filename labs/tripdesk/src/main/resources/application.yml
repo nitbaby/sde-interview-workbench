@@ -1,0 +1,71 @@
+# Default run = zero external services: H2 in memory, Caffeine cache, in-memory rate limiter, logging event publisher.
+# Profiles: postgres | redis | kafka | secure   (combine with commas, e.g. postgres,redis)
+spring:
+  application.name: tripdesk
+  datasource:
+    url: jdbc:h2:mem:tripdesk;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false            # no lazy loading in the web layer: forces you to fetch deliberately
+    hibernate.ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it matches the entities
+    properties:
+      hibernate:
+        generate_statistics: true  # powers /api/lab statementCount
+        # default_batch_fetch_size: 50   # fix #3 for N+1: try it and re-run /api/lab/n-plus-one/slow
+  autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration   # re-enabled by profile kafka
+  data.redis:
+    repositories.enabled: false
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 500ms
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful               # finish in-flight requests on SIGTERM
+spring.lifecycle.timeout-per-shutdown-phase: 20s
+
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus,circuitbreakers,retries
+  endpoint.health.probes.enabled: true      # /actuator/health/liveness and /readiness
+  endpoint.health.show-details: when-authorized
+  health.redis.enabled: false               # turned on by profile redis (liveness/readiness never depend on Redis anyway)
+  metrics.tags.application: tripdesk
+
+tripdesk:
+  region: ${TRIPDESK_REGION:eu-west-1}
+  rate-limit:
+    enabled: true
+    capacity: 10            # burst
+    refill-per-second: 5    # sustained rate
+  outbox:
+    relay-enabled: true
+    poll-interval-ms: 2000
+  pricing:
+    base-url: ${TRIPDESK_PRICING_BASE_URL:http://localhost:${server.port}/stub}   # defaults to the built-in flaky stub
+    connect-timeout-ms: 300
+    read-timeout-ms: 800
+  stub:
+    failure-rate: 0.6
+    seed: -1                # >= 0 makes the failure sequence reproducible
+  security:
+    jwt-mode: hmac          # hmac (demo secret, profile secure) | idp (set spring.security.oauth2.resourceserver.jwt.issuer-uri)
+
+resilience4j:
+  circuitbreaker.instances.pricing:
+    slidingWindowSize: 10
+    minimumNumberOfCalls: 5
+    failureRateThreshold: 50
+    waitDurationInOpenState: 10s
+    permittedNumberOfCallsInHalfOpenState: 3
+  retry.instances.pricing:
+    maxAttempts: 3
+    waitDuration: 200ms
+    enableExponentialBackoff: true
+    exponentialBackoffMultiplier: 2
+    enableRandomizedWait: true            # jitter
+    retryExceptions:
+      - org.springframework.web.client.HttpServerErrorException   # 5xx
+      - org.springframework.web.client.ResourceAccessException    # I/O + read timeout
+    ignoreExceptions:
+      - io.github.resilience4j.circuitbreaker.CallNotPermittedException   # open circuit => fail fast, no retries

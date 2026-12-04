@@ -1,0 +1,20 @@
+# NOT VERIFIED: written without a Docker daemon. Syntax follows the Compose spec.
+# Usage: docker compose up -d   (from this folder)
+services:
+  pg:
+    image: postgres:16-alpine
+    container_name: sd-lab-pg
+    environment:
+      POSTGRES_PASSWORD: pw
+      POSTGRES_DB: tripdesk
+    ports:
+      - "5433:5432"          # 5433 on the host so it does not clash with a local Postgres
+    volumes:
+      - ./sql:/lab:ro        # the lab scripts, mounted read-only at /lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tripdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # Plan quality depends on memory settings; these are sane for a laptop and make timings less noisy.
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=16MB", "-c", "max_parallel_workers_per_gather=0"]
